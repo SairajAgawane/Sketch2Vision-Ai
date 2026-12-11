@@ -368,3 +368,43 @@ def analyze_image_quality(
         "format": format_label.upper()
     }
 
+
+
+def load_keras_model_compat(model_path: str):
+    """
+    Loads a .keras checkpoint across Keras 3.x / TF 2.x environments cleanly,
+    patching legacy `tensorflow.python.ops.init_ops_v2` RandomNormal references
+    to `keras.initializers` in a temp archive if blocked by strict deserialization.
+    """
+    import keras
+    import tempfile
+    import zipfile
+    from pathlib import Path
+
+    custom_objs = {"RandomNormal": keras.initializers.RandomNormal}
+    try:
+        return keras.models.load_model(
+            str(model_path),
+            compile=False,
+            custom_objects=custom_objs,
+            safe_mode=False
+        )
+    except Exception:
+        src = Path(model_path)
+        patched_zip = Path(tempfile.gettempdir()) / f"compat_{src.name}"
+        with zipfile.ZipFile(str(src), "r") as zin, zipfile.ZipFile(str(patched_zip), "w") as zout:
+            for item in zin.infolist():
+                data = zin.read(item.filename)
+                if item.filename == "config.json":
+                    txt = data.decode("utf-8").replace(
+                        "tensorflow.python.ops.init_ops_v2",
+                        "keras.initializers"
+                    )
+                    data = txt.encode("utf-8")
+                zout.writestr(item, data)
+        return keras.models.load_model(
+            str(patched_zip),
+            compile=False,
+            custom_objects=custom_objs,
+            safe_mode=False
+        )

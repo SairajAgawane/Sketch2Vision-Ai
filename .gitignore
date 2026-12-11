@@ -24,3 +24,6 @@ pix2pix-face-sketch-to-photo/models/pix2pix_generator_best.keras
 pix2pix-face-sketch-to-photo/notebook/CUFS_Pix2Pix.ipynb
 pix2pix-face-sketch-to-photo/.git/
 generated_test/
+
+.vercel
+.env*

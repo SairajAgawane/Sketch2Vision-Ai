@@ -28,7 +28,8 @@ from preprocessing import (
     preprocess_sketch,
     postprocess_generated_tensor,
     pil_to_base64,
-    analyze_image_quality
+    analyze_image_quality,
+    load_keras_model_compat
 )
 
 FACEGAN_SEARCH_PATHS = [
@@ -77,7 +78,7 @@ class Sketch2VisionFaceGANInference:
         print(f"[FaceGAN] Loading Sketch2Vision-FaceGAN generator from: {resolved}")
         t0 = time.time()
         try:
-            self._model = keras.models.load_model(str(resolved), compile=False)
+            self._model = load_keras_model_compat(str(resolved))
             self._model_path = str(resolved)
             self._param_count = int(self._model.count_params())
             self._load_time_sec = round(time.time() - t0, 2)

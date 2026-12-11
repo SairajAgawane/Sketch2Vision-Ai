@@ -25,7 +25,8 @@ from preprocessing import (
     preprocess_sketch,
     postprocess_generated_tensor,
     pil_to_base64,
-    analyze_image_quality
+    analyze_image_quality,
+    load_keras_model_compat
 )
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -82,7 +83,7 @@ class Sketch2VisionInference:
         print(f"[Inference] Loading generator model from: {resolved_path}")
         start_t = time.time()
         try:
-            self._model = keras.models.load_model(str(resolved_path), compile=False)
+            self._model = load_keras_model_compat(str(resolved_path))
             self._model_path = str(resolved_path)
             self._param_count = int(self._model.count_params())
             self._load_time_sec = round(time.time() - start_t, 2)

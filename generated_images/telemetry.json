@@ -1,6 +1,10 @@
 {
-  "failed_generations": 5,
+  "failed_generations": 6,
   "failure_events": [
+    {
+      "timestamp": "2026-12-11 14:34:58",
+      "reason": "Unsupported upload format: bad.txt"
+    },
     {
       "timestamp": "2026-12-11 14:10:05",
       "reason": "Unsupported upload format: bad.txt"
