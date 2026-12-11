@@ -342,7 +342,7 @@
                   </button>
                   <button type="button" class="model-pill" id="pillModelFaceGAN" data-model="facegan">
                     <strong>FaceGAN Res-UNet</strong>
-                    <small>6-Level Residual &bull; Smooth Tone</small>
+                    <small>6-Level Residual &bull; Soft Tone</small>
                   </button>
                 </div>
               </div>
@@ -376,7 +376,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                   Generate Portrait
                 </button>
-                <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+                <button type="button" class="btn btn-outline" id="resetBtn" title="Clear input and output preview">Clear Session</button>
               </div>
             </div>
           </div>
@@ -537,7 +537,7 @@
           </div>
         </div>
 
-        <div class="stat-grid">
+        <div class="stat-grid stat-grid-3col">
           <div class="stat-card"><span class="stat-label">Total Generations</span><span class="stat-value" id="anTotalGen">--</span><span class="stat-sub">Saved history entries</span></div>
           <div class="stat-card"><span class="stat-label">Successful Runs</span><span class="stat-value text-success" id="anSuccessGen">--</span><span class="stat-sub" id="anSuccessRateSub">--</span></div>
           <div class="stat-card"><span class="stat-label">Failed Attempts</span><span class="stat-value text-error" id="anFailedGen">--</span><span class="stat-sub">Tracked errors &amp; rejections</span></div>
@@ -610,44 +610,42 @@
           </div>
         </div>
 
-        <div class="analytics-charts-grid">
-          <div class="ui-card">
-            <div class="ui-card-header">
-              <h3>Unseen Test Evaluation (CUFS Split)</h3>
-              <span class="qa-pill" id="evalFidBadge">FID: Not Implemented</span>
-            </div>
-            <div class="ui-card-body">
-              <div class="stat-mini-row" id="evalSummaryRow"></div>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Subject</th>
-                      <th>PSNR (dB)</th>
-                      <th>SSIM</th>
-                      <th>Landmark NME</th>
-                      <th>Edge Corr</th>
-                      <th>Time (ms)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="evalTableBody">
-                    <tr><td colspan="6">Loading evaluation records...</td></tr>
-                  </tbody>
-                </table>
-              </div>
+        <div class="ui-card">
+          <div class="ui-card-header">
+            <h3>Epoch Validation Triplets</h3>
+            <div class="epoch-pills" id="epochPills"></div>
+          </div>
+          <div class="ui-card-body">
+            <div class="triplet-frame">
+              <img id="tripletImg" alt="Epoch Validation Triplet">
+              <p class="muted-note" id="tripletCaption">Select an epoch above to inspect validation outputs.</p>
             </div>
           </div>
+        </div>
 
-          <div class="ui-card">
-            <div class="ui-card-header">
-              <h3>Epoch Validation Triplets</h3>
-              <div class="epoch-pills" id="epochPills"></div>
-            </div>
-            <div class="ui-card-body">
-              <div class="triplet-frame">
-                <img id="tripletImg" alt="Epoch Validation Triplet">
-                <p class="muted-note" id="tripletCaption">Select an epoch above to inspect validation outputs.</p>
-              </div>
+        <div class="ui-card">
+          <div class="ui-card-header">
+            <h3>Unseen Test Evaluation (CUFS Split)</h3>
+            <span class="qa-pill" id="evalFidBadge">FID: Not Implemented</span>
+          </div>
+          <div class="ui-card-body">
+            <div class="stat-mini-row" id="evalSummaryRow"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>PSNR (dB)</th>
+                    <th>SSIM</th>
+                    <th>Landmark NME</th>
+                    <th>Edge Corr</th>
+                    <th>Time (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="evalTableBody">
+                  <tr><td colspan="6">Loading evaluation records...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -667,7 +665,7 @@
           </div>
         </div>
 
-        <div class="stat-grid" id="datasetStatsGrid">
+        <div class="stat-grid stat-grid-3col" id="datasetStatsGrid">
           <div class="stat-card"><span class="stat-label">Scanning dataset directories...</span></div>
         </div>
 

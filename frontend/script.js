@@ -733,12 +733,18 @@ function initStudioControls() {
 function setInputMode(mode) {
   state.currentMode = mode;
   hideStatusBanner();
-  els.modeDrawBtn.classList.toggle('active', mode === 'draw');
-  els.modeUploadBtn.classList.toggle('active', mode === 'upload');
-  els.modeSamplesBtn.classList.toggle('active', mode === 'samples');
-  els.subviewDraw.classList.toggle('active', mode === 'draw');
-  els.subviewUpload.classList.toggle('active', mode === 'upload');
-  els.subviewSamples.classList.toggle('active', mode === 'samples');
+  const isDraw = mode === 'draw';
+  const isUpload = mode === 'upload';
+  const isSamples = mode === 'samples';
+  els.modeDrawBtn.classList.toggle('active', isDraw);
+  els.modeUploadBtn.classList.toggle('active', isUpload);
+  els.modeSamplesBtn.classList.toggle('active', isSamples);
+  els.modeDrawBtn.setAttribute('aria-selected', String(isDraw));
+  els.modeUploadBtn.setAttribute('aria-selected', String(isUpload));
+  els.modeSamplesBtn.setAttribute('aria-selected', String(isSamples));
+  els.subviewDraw.classList.toggle('active', isDraw);
+  els.subviewUpload.classList.toggle('active', isUpload);
+  els.subviewSamples.classList.toggle('active', isSamples);
 }
 
 function resetStudioWorkspace() {
@@ -805,7 +811,6 @@ async function triggerStudioGeneration() {
     }
     state.lastGeneration = result;
     renderStudioSuccess(result);
-    showToast(`Portrait synthesized in ${result.generation_time_ms} ms (${result.image_id})`, 'success');
   } catch (err) {
     setStudioError(err.message);
   }
@@ -1037,7 +1042,7 @@ async function loadHistory() {
           <span>${item.timestamp}</span>
           <span>${item.generation_time_ms} ms</span>
         </div>
-        <span class="muted-note" style="font-size:0.74rem;">${item.model_used || 'Pix2Pix U-Net'} &bull; ${item.resolution} PNG</span>
+        <span class="muted-note" title="${item.model_used || 'Pix2Pix U-Net'}" style="font-size:0.74rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.model_used || 'Pix2Pix U-Net'} &bull; ${item.resolution} PNG</span>
         <div class="history-actions">
           <a href="${item.download_url}" class="btn btn-sm btn-primary">Download PNG</a>
           <a href="${item.sketch_download_url}" class="btn btn-sm btn-outline">Sketch</a>
@@ -1069,6 +1074,13 @@ async function executeHistoryDelete(imageId) {
     const res = await fetch(`/api/history/${encodeURIComponent(imageId)}`, { method: 'DELETE' });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Delete failed.');
+    if (state.lastGeneration && state.lastGeneration.image_id === imageId) {
+      state.lastGeneration = null;
+      resetStudioWorkspace();
+    }
+    if (state.demoLastResult && state.demoLastResult.image_id === imageId) {
+      state.demoLastResult = null;
+    }
     showToast(`Deleted record ${imageId}.`, 'success');
     loadHistory();
   } catch (err) {
@@ -1297,21 +1309,26 @@ function renderMonitoringCards(mon) {
   const badge = document.getElementById('monitoringLatencyBadge');
   if (!grid || !mon) return;
   const lat = mon.runtime_latency || {};
-  if (badge) badge.textContent = lat.avg_ms != null ? `Avg ${lat.avg_ms} ms (${lat.total_measured_runs} runs)` : 'No runs measured';
+  const avgVal = lat.avg_latency_ms ?? lat.avg_ms;
+  const runCount = lat.total_generations ?? lat.total_measured_runs ?? 0;
+  if (badge) badge.textContent = avgVal != null ? `Avg ${avgVal} ms (${runCount} runs)` : 'No runs measured';
 
   grid.innerHTML = '';
   [{ title: 'Pix2Pix CUFS Baseline', info: mon.pix2pix }, { title: 'Sketch2Vision-FaceGAN', info: mon.facegan }].forEach(({ title, info }) => {
     if (!info) return;
-    const statusLabel = info.loading_status || (info.loaded ? 'Loaded' : 'Idle');
-    const cls = info.loaded ? '' : (info.available ? 'warn' : 'err');
+    const isAvailable = info.checkpoint_exists ?? info.available ?? false;
+    const statusLabel = info.loaded ? 'Loaded & Ready' : (isAvailable ? 'Available (Lazy)' : 'Weights Missing');
+    const cls = info.loaded ? '' : (isAvailable ? 'warn' : 'err');
+    const ckpt = info.checkpoint_name || info.checkpoint || info.model_path || '--';
+    const dims = info.input_resolution || info.input_dimensions || '256x256x3';
     const card = document.createElement('div');
     card.className = 'monitoring-card';
     card.innerHTML = `
       <div class="history-card-top"><strong>${title}</strong><span class="status-badge ${cls}">${statusLabel}</span></div>
       <div class="monitoring-kv"><span>Architecture</span><strong>${info.architecture || '--'}</strong></div>
-      <div class="monitoring-kv"><span>Input Dims</span><strong>${info.input_dimensions || '256x256x3'}</strong></div>
+      <div class="monitoring-kv"><span>Input Dims</span><strong>${dims}</strong></div>
       <div class="monitoring-kv"><span>Parameters</span><strong>${info.parameters ? `${(info.parameters / 1e6).toFixed(2)}M` : 'Lazy Load'}</strong></div>
-      <div class="monitoring-kv"><span>Checkpoint</span><strong>${info.checkpoint_path || info.checkpoint || '--'}</strong></div>
+      <div class="monitoring-kv"><span>Checkpoint</span><strong>${ckpt}</strong></div>
     `;
     grid.appendChild(card);
   });
@@ -1552,7 +1569,7 @@ function renderInlineAcademicReport(item) {
           <h4>Sketch2Vision AI — Academic Synthesis Report</h4>
           <small style="color:#475569;">From Sketch to Vision &bull; Conditional GAN Evaluation</small>
         </div>
-        <div style="text-align:right;font-size:0.76rem;color:#475569;">
+        <div style="text-align:right;font-size:0.76rem;color:#475569;white-space:nowrap;flex-shrink:0;">
           <div><strong>ID:</strong> ${item.id}</div>
           <div><strong>Date:</strong> ${item.timestamp}</div>
         </div>
@@ -1846,14 +1863,16 @@ async function renderDemoSlide() {
       document.getElementById('demoSliderHandle')
     );
   } else if (meta.num === 8) {
+    vp.innerHTML = `<span class="demo-slide-eyebrow">Slide 8 &bull; ${meta.eyebrow}</span><h3>${meta.title}</h3><p class="muted-note">Loading dataset statistics...</p>`;
     const r = await fetch('/api/dataset/samples?split=raw_cufs');
     const ds = await r.json();
     if (state.demoSlideIndex !== idx || state.activePage !== 'demo') return;
     const cards = Object.values(ds.stats || {}).map(s => `
       <div class="stat-card"><span class="stat-label">${s.label}</span><span class="stat-value">${s.sketches}</span><span class="stat-sub">${s.paired} paired images</span></div>
     `).join('');
-    vp.innerHTML = `<span class="demo-slide-eyebrow">Slide 8 &bull; ${meta.eyebrow}</span><h3>${meta.title}</h3><div class="stat-grid">${cards}</div>`;
+    vp.innerHTML = `<span class="demo-slide-eyebrow">Slide 8 &bull; ${meta.eyebrow}</span><h3>${meta.title}</h3><div class="stat-grid stat-grid-3col">${cards}</div>`;
   } else if (meta.num === 9) {
+    vp.innerHTML = `<span class="demo-slide-eyebrow">Slide 9 &bull; ${meta.eyebrow}</span><h3>${meta.title}</h3><p class="muted-note">Loading benchmark metrics...</p>`;
     const r = await fetch('/api/evaluation');
     const evData = await r.json();
     if (state.demoSlideIndex !== idx || state.activePage !== 'demo') return;
@@ -1866,11 +1885,12 @@ async function renderDemoSlide() {
           <div class="stat-card"><span class="stat-label">Mean PSNR</span><span class="stat-value">${ev.mean_psnr_db.toFixed(2)} dB</span><span class="stat-sub">dataset_facegan/test</span></div>
           <div class="stat-card"><span class="stat-label">Mean SSIM</span><span class="stat-value">${ev.mean_ssim.toFixed(4)}</span><span class="stat-sub">Structural similarity</span></div>
           <div class="stat-card"><span class="stat-label">Landmark NME</span><span class="stat-value text-success">${ev.mean_landmark_nme.toFixed(4)}</span><span class="stat-sub">Eye-normalized geometric error</span></div>
-          <div class="stat-card"><span class="stat-label">FID Status</span><span class="stat-value">Unimplemented</span><span class="stat-sub">Transparently reported</span></div>
+          <div class="stat-card"><span class="stat-label">FID Status</span><span class="stat-value">N/A</span><span class="stat-sub">Not implemented</span></div>
         </div>
       ` : '<div class="empty-state"><p>Evaluation summary JSON not yet generated.</p></div>'}
     `;
   } else if (meta.num === 10) {
+    vp.innerHTML = `<span class="demo-slide-eyebrow">Slide 10 &bull; ${meta.eyebrow}</span><h3>${meta.title}</h3><p class="muted-note">Loading live platform telemetry...</p>`;
     const r = await fetch('/api/analytics');
     const an = await r.json();
     if (state.demoSlideIndex !== idx || state.activePage !== 'demo') return;
