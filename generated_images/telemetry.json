@@ -1,0 +1,25 @@
+{
+  "failed_generations": 5,
+  "failure_events": [
+    {
+      "timestamp": "2026-12-11 14:10:05",
+      "reason": "Unsupported upload format: bad.txt"
+    },
+    {
+      "timestamp": "2026-12-11 13:58:51",
+      "reason": "Unsupported upload format: bad.txt"
+    },
+    {
+      "timestamp": "2026-12-11 13:20:04",
+      "reason": "Unsupported upload format: bad.txt"
+    },
+    {
+      "timestamp": "2026-12-11 01:37:52",
+      "reason": "Unsupported upload format: bad.txt"
+    },
+    {
+      "timestamp": "2026-12-11 01:30:35",
+      "reason": "Unsupported upload format: bad.txt"
+    }
+  ]
+}

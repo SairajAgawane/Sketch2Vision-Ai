@@ -1,0 +1,102 @@
+{
+  "model": "Sketch2Vision-FaceGAN",
+  "evaluation_dataset": "CUFS Unseen Test Split (10 subjects)",
+  "mean_psnr_db": 15.49,
+  "mean_ssim": 0.5461,
+  "mean_landmark_nme": 0.0639,
+  "mean_edge_correlation": 0.0443,
+  "mean_latency_ms": 121.8,
+  "total_test_samples": 10,
+  "test_records": [
+    {
+      "identity": "f-042-01",
+      "psnr": 19.42,
+      "ssim": 0.6813,
+      "landmark_nme": 0.0272,
+      "edge_correlation": 0.0705,
+      "latency_ms": 196.5,
+      "generated_file": "facegan_photo_1795286603087.jpg"
+    },
+    {
+      "identity": "f1-009-01",
+      "psnr": 15.91,
+      "ssim": 0.5069,
+      "landmark_nme": 0.0596,
+      "edge_correlation": 0.0548,
+      "latency_ms": 122.6,
+      "generated_file": "facegan_photo_1795286603353.jpg"
+    },
+    {
+      "identity": "f1-010-01",
+      "psnr": 15.55,
+      "ssim": 0.4824,
+      "landmark_nme": 0.0658,
+      "edge_correlation": 0.008,
+      "latency_ms": 102.2,
+      "generated_file": "facegan_photo_1795286603594.jpg"
+    },
+    {
+      "identity": "f1-013-01",
+      "psnr": 15.66,
+      "ssim": 0.468,
+      "landmark_nme": 0.0224,
+      "edge_correlation": 0.0472,
+      "latency_ms": 90.3,
+      "generated_file": "facegan_photo_1795286603837.jpg"
+    },
+    {
+      "identity": "m-071-01",
+      "psnr": 15.57,
+      "ssim": 0.5483,
+      "landmark_nme": 0.0365,
+      "edge_correlation": 0.0159,
+      "latency_ms": 95.6,
+      "generated_file": "facegan_photo_1795286604077.jpg"
+    },
+    {
+      "identity": "m-074-01",
+      "psnr": 17.28,
+      "ssim": 0.6234,
+      "landmark_nme": 0.0297,
+      "edge_correlation": 0.0532,
+      "latency_ms": 122.2,
+      "generated_file": "facegan_photo_1795286604327.jpg"
+    },
+    {
+      "identity": "m-078-01",
+      "psnr": 13.49,
+      "ssim": 0.5358,
+      "landmark_nme": 0.2807,
+      "edge_correlation": 0.0589,
+      "latency_ms": 119.7,
+      "generated_file": "facegan_photo_1795286604593.jpg"
+    },
+    {
+      "identity": "m1-023-01",
+      "psnr": 16.36,
+      "ssim": 0.5653,
+      "landmark_nme": 0.0394,
+      "edge_correlation": 0.0366,
+      "latency_ms": 118.4,
+      "generated_file": "facegan_photo_1795286604860.jpg"
+    },
+    {
+      "identity": "m1-028-01",
+      "psnr": 12.9,
+      "ssim": 0.5351,
+      "landmark_nme": 0.0256,
+      "edge_correlation": 0.0407,
+      "latency_ms": 122.9,
+      "generated_file": "facegan_photo_1795286605141.jpg"
+    },
+    {
+      "identity": "m1-036-01",
+      "psnr": 12.79,
+      "ssim": 0.5141,
+      "landmark_nme": 0.0525,
+      "edge_correlation": 0.0576,
+      "latency_ms": 127.8,
+      "generated_file": "facegan_photo_1795286605396.jpg"
+    }
+  ]
+}

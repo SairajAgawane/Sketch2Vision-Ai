@@ -1,0 +1,10 @@
+venv/
+.git/
+__pycache__/
+*.pyc
+models/checkpoints_facegan/tf_ckpts/
+models/checkpoints_facegan/facegan_generator_best.keras
+models/checkpoints_facegan/facegan_generator_latest.keras
+generated_test/
+*.pdf
+*.pptx

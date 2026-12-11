@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sketch2Vision AI — Facial Sketch-to-Portrait Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#mainWorkspace" class="skip-link">Skip to main workspace</a>
+
+  <!-- Global Top NavigationBar -->
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="appSidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a href="#overview" class="brand-logo" data-page-link="overview">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="s2vBrandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7551F5"/>
+                  <stop offset="1" stop-color="#4F7CFF"/>
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="10" fill="url(#s2vBrandGrad)"/>
+              <path d="M11 23C11 17.5 14 13 18 11C22 13 25 17.5 25 23C25 24.5 22.5 26 18 26C13.5 26 11 24.5 11 23Z" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="15" cy="18" r="1.4" fill="white"/>
+              <circle cx="21" cy="18" r="1.4" fill="white"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-name">Sketch2Vision <span class="brand-ai">AI</span></span>
+            <span class="brand-tagline">Portrait Synthesis Studio</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="header-actions">
+        <div class="model-status-pill" id="modelStatusPill" title="Live cGAN Model Readiness">
+          <span class="status-dot"></span>
+          <span class="status-label">Checking...</span>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-primary header-studio-btn" data-goto="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Open Studio</span>
+        </button>
+
+        <button type="button" class="btn btn-sm btn-accent-outline header-demo-btn" id="quickLaunchDemoBtn" title="Interactive Product Showcase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Showcase</span>
+        </button>
+
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Shell: Clean Pro Sidebar + Workspace -->
+  <div class="app-shell">
+    <aside class="app-sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div class="sidebar-group">
+        <span class="sidebar-section-label">Create</span>
+        <nav class="sidebar-nav" id="primaryNav">
+          <button type="button" class="nav-item active" data-page="overview" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="nav-item" data-page="studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            <span>AI Studio</span>
+          </button>
+          <button type="button" class="nav-item" data-page="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Generations</span>
+          </button>
+          <button type="button" class="nav-item" data-page="reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Reports</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-section-label">Intelligence</span>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item" data-page="analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Analytics</span>
+          </button>
+          <button type="button" class="nav-item" data-page="dataset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Dataset Explorer</span>
+          </button>
+          <button type="button" class="nav-item" data-page="demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Showcase Mode</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace" id="mainWorkspace" tabindex="-1">
+
+      <!-- ================================================================
+           PAGE 1: OVERVIEW DASHBOARD
+           ================================================================ -->
+      <section class="page-view active" id="page-overview">
+        <div class="hero-panel">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Generative Portrait Studio</span>
+            <h1>Turn Facial Sketches into <span class="gradient-text">Photorealistic Portraits</span></h1>
+            <p class="hero-desc">
+              Sketch directly on the interactive canvas, upload an external drawing, or select verified CUFS facial studies. Synthesize high-contrast 256×256 RGB portraits with real-time pixel quality telemetry and one-click PDF reports.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-goto="studio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Launch AI Studio
+              </button>
+              <button type="button" class="btn btn-secondary" data-goto="demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Interactive Showcase
+              </button>
+              <button type="button" class="btn btn-outline" data-goto="dataset">
+                Browse CUFS Pairs
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-status-box">
+            <div class="hero-status-row">
+              <span class="status-k">Pix2Pix U-Net</span>
+              <span class="status-badge" id="ovPix2PixBadge">Checking...</span>
+            </div>
+            <div class="hero-status-row">
+              <span class="status-k">FaceGAN Res-UNet</span>
+              <span class="status-badge" id="ovFaceganBadge">Checking...</span>
+            </div>
+            <div class="hero-status-row">
+              <span class="status-k">Avg Inference Speed</span>
+              <strong id="ovAvgLatency">-- ms</strong>
+            </div>
+            <div class="hero-status-row">
+              <span class="status-k">Verified Dataset</span>
+              <strong id="ovDatasetCount">-- pairs</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Genuine Stats Row -->
+        <div class="stat-grid" id="overviewStatGrid">
+          <div class="stat-card"><span class="stat-label">Total Generations</span><span class="stat-value" id="ovTotalGen">--</span><span class="stat-sub">Persisted synthesis records</span></div>
+          <div class="stat-card"><span class="stat-label">Success Rate</span><span class="stat-value text-success" id="ovSuccessRate">--</span><span class="stat-sub" id="ovSuccessSub">Verified outputs on disk</span></div>
+          <div class="stat-card"><span class="stat-label">Average Latency</span><span class="stat-value text-gradient" id="ovLatencyStat">--</span><span class="stat-sub" id="ovMinMaxLatency">Measured GPU/CPU runtime</span></div>
+          <div class="stat-card"><span class="stat-label">Paired Reference Library</span><span class="stat-value text-highlight" id="ovDatasetStat">--</span><span class="stat-sub">Aligned facial sketches &amp; photos</span></div>
+        </div>
+
+        <!-- Pipeline & Splits -->
+        <div class="overview-two-col">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Synthesis Workflow</h3>
+              <button type="button" class="btn btn-sm btn-ghost" data-goto="studio">Create Portrait &rarr;</button>
+            </div>
+            <div class="ui-card-body">
+              <div class="workflow-strip">
+                <div class="wf-node"><span>01</span><strong>Sketch Input</strong><small>Canvas / Upload / CUFS</small></div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-node"><span>02</span><strong>Normalize</strong><small>256×256 RGB Tensor</small></div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-node active"><span>03</span><strong>cGAN Synth</strong><small>U-Net Translation</small></div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-node"><span>04</span><strong>QA &amp; Export</strong><small>Lossless PNG &amp; PDF</small></div>
+              </div>
+              <div class="quick-actions-row">
+                <button type="button" class="quick-pill" data-goto="studio">Draw Facial Sketch</button>
+                <button type="button" class="quick-pill" data-goto="studio">Upload External Image</button>
+                <button type="button" class="quick-pill" data-goto="reports">Export PDF Reports</button>
+                <button type="button" class="quick-pill" data-goto="analytics">Inspect Telemetry</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Dataset Splits Inventory</h3>
+              <button type="button" class="btn btn-sm btn-ghost" data-goto="dataset">Open Explorer &rarr;</button>
+            </div>
+            <div class="ui-card-body" id="overviewModelDatasetSummary">
+              <p class="muted-note">Loading dataset split telemetry...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Generations -->
+        <div class="ui-card">
+          <div class="ui-card-header">
+            <h3>Recent Generations</h3>
+            <button type="button" class="btn btn-sm btn-outline" data-goto="history">View All Generations</button>
+          </div>
+          <div class="ui-card-body">
+            <div class="recent-grid" id="overviewRecentGrid">
+              <div class="empty-state"><p>Loading recent portrait generations...</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PAGE 2: AI STUDIO
+           ================================================================ -->
+      <section class="page-view" id="page-studio">
+        <div class="page-header">
+          <div>
+            <h2>AI Synthesis <span class="gradient-text">Studio</span></h2>
+            <p>Draw a facial sketch, drop an external portrait drawing, or pick a curated CUFS benchmark sketch.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="studioHealthCheckBtn">Verify Engine Status</button>
+          </div>
+        </div>
+
+        <div class="studio-status-banner" id="studioStatusBanner" role="status" aria-live="polite" style="display: none;">
+          <span id="studioStatusMsg"></span>
+          <button type="button" class="banner-close-btn" id="closeStatusBannerBtn" aria-label="Dismiss notification">&times;</button>
+        </div>
+
+        <div class="studio-grid">
+          <!-- LEFT: INPUT STUDIO -->
+          <div class="ui-card input-studio-card">
+            <div class="ui-card-header">
+              <div class="panel-title-wrap">
+                <span class="pulse-dot"></span>
+                <h3>Sketch Input</h3>
+              </div>
+              <div class="segmented-tabs" role="tablist" aria-label="Input Source Mode">
+                <button type="button" class="seg-btn active" id="modeDrawBtn" role="tab" aria-selected="true">Draw</button>
+                <button type="button" class="seg-btn" id="modeUploadBtn" role="tab" aria-selected="false">Upload</button>
+                <button type="button" class="seg-btn" id="modeSamplesBtn" role="tab" aria-selected="false">Samples</button>
+              </div>
+            </div>
+
+            <div class="ui-card-body">
+              <!-- SUB-VIEW 1: DRAW -->
+              <div class="input-subview active" id="subviewDraw">
+                <div class="canvas-toolbar">
+                  <div class="tool-group">
+                    <button type="button" class="tool-btn active" id="toolPen" title="Brush Tool">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                      <span>Brush</span>
+                    </button>
+                    <button type="button" class="tool-btn" id="toolEraser" title="Eraser Tool">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 20H7L3 16C2.5 15.5 2.5 14.5 3 14L13 4C13.5 3.5 14.5 3.5 15 4L21 10C21.5 10.5 21.5 11.5 21 12L13 20"/></svg>
+                      <span>Eraser</span>
+                    </button>
+                  </div>
+
+                  <div class="tool-group size-group">
+                    <label for="brushSize">Size</label>
+                    <input type="range" id="brushSize" min="1" max="20" value="3">
+                    <span class="mono-pill" id="brushSizeVal">3px</span>
+                  </div>
+
+                  <div class="tool-group actions-group">
+                    <button type="button" class="tool-action-btn" id="undoCanvasBtn" title="Undo" disabled>Undo</button>
+                    <button type="button" class="tool-action-btn" id="redoCanvasBtn" title="Redo" disabled>Redo</button>
+                    <button type="button" class="tool-action-btn" id="clearCanvasBtn" title="Clear Surface">Clear</button>
+                    <button type="button" class="tool-action-btn" id="resetCanvasBtn" title="Reset Canvas & History">Reset</button>
+                  </div>
+                </div>
+
+                <div class="canvas-stage">
+                  <div class="canvas-artboard-frame">
+                    <canvas id="sketchCanvas" width="256" height="256"></canvas>
+                  </div>
+                  <p class="canvas-caption">256 × 256 px Artboard &bull; Sketch facial contour, eyes, brows, nose &amp; lips</p>
+                </div>
+              </div>
+
+              <!-- SUB-VIEW 2: UPLOAD -->
+              <div class="input-subview" id="subviewUpload">
+                <div class="upload-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload facial sketch image">
+                  <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/webp" hidden>
+                  <div class="dropzone-inner">
+                    <div class="upload-icon-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M12 12v9m-4-4l4-4 4 4"/></svg>
+                    </div>
+                    <h4>Drop your facial sketch here</h4>
+                    <p>Supports <strong>PNG, JPG, JPEG, WEBP</strong> &bull; Max file size: <strong>10 MB</strong></p>
+                    <button type="button" class="btn btn-secondary" id="browseFileBtn">Choose File</button>
+                  </div>
+                </div>
+
+                <div class="upload-preview-card" id="uploadPreviewWrapper" style="display: none;">
+                  <img id="uploadPreviewImg" alt="Uploaded Sketch Preview">
+                  <div class="upload-preview-info">
+                    <p class="mono-meta" id="uploadFileMeta">--</p>
+                    <button type="button" class="btn btn-sm btn-outline" id="removeUploadBtn">Replace Image</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUB-VIEW 3: CUFS SAMPLES -->
+              <div class="input-subview" id="subviewSamples">
+                <div class="studio-sample-toolbar">
+                  <input type="search" id="studioSampleSearch" class="ui-input" placeholder="Search sample ID (e.g. f-042, m-015)...">
+                  <span class="mono-pill" id="studioSampleCount">--</span>
+                </div>
+                <div class="studio-sample-preview" id="studioSamplePreviewBox" style="display: none;">
+                  <img id="studioSamplePreviewImg" alt="Selected CUFS Sample">
+                  <div>
+                    <strong id="studioSamplePreviewTitle">--</strong>
+                    <span class="muted-note" id="studioSamplePreviewMeta">CUFS Study</span>
+                  </div>
+                </div>
+                <div class="samples-grid" id="samplesContainer">
+                  <div class="empty-state"><p>Loading sample library...</p></div>
+                </div>
+              </div>
+
+              <!-- Model Selector -->
+              <div class="model-select-box">
+                <span class="field-label">Synthesis Model</span>
+                <div class="model-pills">
+                  <button type="button" class="model-pill active" id="pillModelPix2Pix" data-model="pix2pix">
+                    <strong>Pix2Pix Studio</strong>
+                    <small>4-Level U-Net &bull; High Detail</small>
+                  </button>
+                  <button type="button" class="model-pill" id="pillModelFaceGAN" data-model="facegan">
+                    <strong>FaceGAN Res-UNet</strong>
+                    <small>6-Level Residual &bull; Smooth Tone</small>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Output Processing Options -->
+              <div class="options-accordion" id="optionsAccordion">
+                <button type="button" class="options-toggle" id="optionsToggleBtn" aria-expanded="false">
+                  <span>Post-Processing Options</span>
+                  <span aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="options-body" id="optionsBody">
+                  <div class="opt-row">
+                    <span class="field-label">Tone Rendering</span>
+                    <div class="style-pills">
+                      <button type="button" class="style-pill active" data-style="classic_id">Authentic Raw Output</button>
+                      <button type="button" class="style-pill" data-style="enhanced_hd">Balanced Tone</button>
+                    </div>
+                  </div>
+                  <div class="opt-row">
+                    <div class="opt-label-between">
+                      <span class="field-label">Bilateral Smoothing</span>
+                      <span class="mono-pill" id="skinSmoothingVal">0%</span>
+                    </div>
+                    <input type="range" id="skinSmoothingSlider" min="0" max="100" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <div class="studio-primary-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="generateBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Generate Portrait
+                </button>
+                <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: SYNTHESIS OUTPUT -->
+          <div class="ui-card output-studio-card">
+            <div class="ui-card-header">
+              <div class="panel-title-wrap">
+                <span class="pulse-dot live"></span>
+                <h3>Portrait Output</h3>
+              </div>
+              <div class="view-controls" id="viewToggleButtons" style="display: none;">
+                <button type="button" class="chip-btn active" id="viewSideBySideBtn">Side-by-Side</button>
+                <button type="button" class="chip-btn" id="viewSliderBtn">Split Slider</button>
+                <div class="zoom-bar">
+                  <button type="button" class="chip-btn" id="zoomOutBtn" aria-label="Zoom out">&minus;</button>
+                  <span class="mono-pill" id="zoomLevelLabel">100%</span>
+                  <button type="button" class="chip-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+                  <button type="button" class="chip-btn" id="zoomResetBtn">1:1</button>
+                </div>
+                <button type="button" class="chip-btn" id="fullscreenPreviewBtn">Expand</button>
+              </div>
+            </div>
+
+            <div class="ui-card-body output-body">
+              <!-- STATE 1: WAITING FOR INPUT -->
+              <div class="empty-state" id="emptyState">
+                <div class="empty-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <h4>Ready to Synthesize</h4>
+                <p>Draw a facial outline, upload a sketch image, or pick a CUFS sample on the left, then click <strong>Generate Portrait</strong>.</p>
+              </div>
+
+              <!-- STATE 2: LOADING MODEL / PROCESSING -->
+              <div class="loading-state" id="loadingState" style="display: none;">
+                <div class="orbital-spinner" aria-hidden="true"></div>
+                <h4 id="loadingStepTitle">Running Synthesis Engine...</h4>
+                <p id="loadingStepDesc">Normalizing input sketch tensor to 256×256 RGB...</p>
+              </div>
+
+              <!-- STATE 3: GENERATION ERROR / BACKEND UNAVAILABLE -->
+              <div class="error-state" id="outputErrorState" style="display: none;">
+                <h4 id="outputErrorTitle">Generation Could Not Complete</h4>
+                <p id="outputErrorDesc">--</p>
+                <div class="error-state-actions">
+                  <button type="button" class="btn btn-sm btn-secondary" id="retryBackendBtn">Re-check Engine Status</button>
+                </div>
+              </div>
+
+              <!-- STATE 4: SUCCESS RESULTS -->
+              <div class="results-container" id="resultsContainer" style="display: none;">
+                <!-- Side-by-Side -->
+                <div class="side-by-side-grid" id="sideBySideView">
+                  <div class="result-pane">
+                    <span class="pane-tag">Input Sketch</span>
+                    <div class="img-viewport">
+                      <img id="resultSketchImg" class="zoomable-img" alt="Input Facial Sketch">
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline" id="downloadSketchBtn">Download Sketch</button>
+                  </div>
+
+                  <div class="result-pane highlighted">
+                    <span class="pane-tag accent">Generated Portrait</span>
+                    <div class="img-viewport">
+                      <img id="resultPhotoImg" class="zoomable-img" alt="Generated Realistic Portrait">
+                    </div>
+                    <div class="result-actions-row">
+                      <button type="button" class="btn btn-sm btn-primary" id="downloadPhotoBtn">Download PNG</button>
+                      <button type="button" class="btn btn-sm btn-secondary" id="generateReportBtn">PDF Report</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Before/After Slider -->
+                <div class="slider-compare-stage" id="sliderCompareView" style="display: none;">
+                  <div class="comparison-slider" id="sliderWrapper">
+                    <img id="sliderBgPhoto" alt="Generated Portrait">
+                    <div class="comparison-fg" id="sliderFgSketch">
+                      <img id="sliderFgImg" alt="Input Sketch">
+                    </div>
+                    <div class="comparison-handle" id="sliderHandle" role="slider" tabindex="0" aria-label="Before and after comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                      <span class="handle-grip">&#x2194;</span>
+                    </div>
+                  </div>
+                  <p class="slider-hint">Drag slider or use arrow keys to compare Sketch vs Portrait</p>
+                </div>
+
+                <!-- Telemetry Strip -->
+                <div class="meta-strip">
+                  <div class="meta-kv"><span>Inference Time</span><strong id="metaLatency">-- ms</strong></div>
+                  <div class="meta-kv"><span>Output Resolution</span><strong id="metaResolution">256×256 PNG</strong></div>
+                  <div class="meta-kv"><span>Source Input</span><strong id="metaInputDims">--</strong></div>
+                  <div class="meta-kv"><span>Engine Used</span><strong id="metaModel">--</strong></div>
+                </div>
+
+                <!-- Quality Analysis Panel -->
+                <div class="quality-panel" id="qualityAnalysisPanel" style="display: none;">
+                  <div class="qa-head">
+                    <h4>Signal &amp; Image Quality Analysis</h4>
+                    <span class="qa-pill">Pixel Telemetry (Not AI Accuracy)</span>
+                  </div>
+                  <div class="qa-grid" id="qaComparisonGrid"></div>
+                  <p class="qa-disclaimer" id="qaDisclaimer"></p>
+                </div>
+
+                <div class="limitation-callout" id="metaLimitations"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PAGE 3: GENERATIONS HISTORY GALLERY
+           ================================================================ -->
+      <section class="page-view" id="page-history">
+        <div class="page-header">
+          <div>
+            <h2>Generation <span class="gradient-text">Gallery</span></h2>
+            <p>Search past syntheses, inspect metadata and pixel metrics, regenerate outputs, or export PNG/PDF files.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="refreshHistoryBtn">Refresh</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-col grow">
+            <label for="historySearchInput">Search Records</label>
+            <input type="search" id="historySearchInput" class="ui-input" placeholder="Search ID, model, or input source...">
+          </div>
+          <div class="filter-col">
+            <label for="historyDateFilter">Filter by Date</label>
+            <input type="date" id="historyDateFilter" class="ui-input">
+          </div>
+          <div class="filter-col btn-end">
+            <button type="button" class="btn btn-sm btn-outline" id="clearHistoryFiltersBtn">Clear Filters</button>
+          </div>
+        </div>
+
+        <div class="history-grid" id="historyContainer">
+          <div class="empty-state"><p>Loading generation records...</p></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PAGE 4: ANALYTICS DASHBOARD
+           ================================================================ -->
+      <section class="page-view" id="page-analytics">
+        <div class="page-header">
+          <div>
+            <h2>Platform <span class="gradient-text">Analytics</span></h2>
+            <p>Real generation telemetry, processing latency trends, pixel quality measurements, training curves, and CUFS benchmarks.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="refreshAnalyticsBtn">Refresh Telemetry</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-label">Total Generations</span><span class="stat-value" id="anTotalGen">--</span><span class="stat-sub">Saved history entries</span></div>
+          <div class="stat-card"><span class="stat-label">Successful Runs</span><span class="stat-value text-success" id="anSuccessGen">--</span><span class="stat-sub" id="anSuccessRateSub">--</span></div>
+          <div class="stat-card"><span class="stat-label">Failed Attempts</span><span class="stat-value text-error" id="anFailedGen">--</span><span class="stat-sub">Tracked errors &amp; rejections</span></div>
+          <div class="stat-card"><span class="stat-label">Avg Processing Time</span><span class="stat-value text-gradient" id="anAvgLatency">--</span><span class="stat-sub" id="anLatencyRange">Min/Max latency</span></div>
+          <div class="stat-card"><span class="stat-label">CUFS Paired Samples</span><span class="stat-value" id="anDatasetCount">--</span><span class="stat-sub">Raw CUFS benchmark pairs</span></div>
+          <div class="stat-card"><span class="stat-label">Model Availability</span><span class="stat-value text-highlight" id="anModelAvail">--</span><span class="stat-sub" id="anModelAvailSub">Active checkpoints</span></div>
+        </div>
+
+        <div class="analytics-charts-grid">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Inference Latency Trend (ms)</h3>
+              <span class="mono-pill" id="anLatencyBadge">Real Run Latency</span>
+            </div>
+            <div class="ui-card-body">
+              <div class="chart-box" id="latencyChartWrap">
+                <svg id="latencyTrendChart" viewBox="0 0 600 220" preserveAspectRatio="none" class="svg-chart"></svg>
+              </div>
+              <p class="muted-note" id="latencyChartCaption">Measures inference speed per synthesis run.</p>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Portrait Sharpness Trend (Laplacian)</h3>
+              <span class="qa-pill">Pixel Statistics Only</span>
+            </div>
+            <div class="ui-card-body">
+              <div class="chart-box" id="qualityChartWrap">
+                <svg id="qualityTrendChart" viewBox="0 0 600 220" preserveAspectRatio="none" class="svg-chart"></svg>
+              </div>
+              <p class="muted-note" id="qualityChartCaption">Tracks output Laplacian sharpness variance across synthesized portraits.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-charts-grid">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Usage Breakdown</h3>
+            </div>
+            <div class="ui-card-body" id="analyticsBreakdownBody">
+              <div class="empty-state"><p>Loading distribution telemetry...</p></div>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>FaceGAN Training Loss Trajectory</h3>
+              <span class="mono-pill" id="kpiEpochsBadge">--</span>
+            </div>
+            <div class="ui-card-body">
+              <div class="chart-box">
+                <svg id="lossSvgChart" viewBox="0 0 600 220" preserveAspectRatio="none" class="svg-chart"></svg>
+              </div>
+              <p class="muted-note" id="trainingChartNote">Loading training logs...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-card">
+          <div class="ui-card-header">
+            <h3>Model Engine Monitoring</h3>
+            <span class="mono-pill" id="monitoringLatencyBadge">Latency: --</span>
+          </div>
+          <div class="ui-card-body">
+            <div class="monitoring-grid" id="modelMonitoringGrid">
+              <div class="empty-state"><p>Loading engine readiness telemetry...</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-charts-grid">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Unseen Test Evaluation (CUFS Split)</h3>
+              <span class="qa-pill" id="evalFidBadge">FID: Not Implemented</span>
+            </div>
+            <div class="ui-card-body">
+              <div class="stat-mini-row" id="evalSummaryRow"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Subject</th>
+                      <th>PSNR (dB)</th>
+                      <th>SSIM</th>
+                      <th>Landmark NME</th>
+                      <th>Edge Corr</th>
+                      <th>Time (ms)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="evalTableBody">
+                    <tr><td colspan="6">Loading evaluation records...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Epoch Validation Triplets</h3>
+              <div class="epoch-pills" id="epochPills"></div>
+            </div>
+            <div class="ui-card-body">
+              <div class="triplet-frame">
+                <img id="tripletImg" alt="Epoch Validation Triplet">
+                <p class="muted-note" id="tripletCaption">Select an epoch above to inspect validation outputs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PAGE 5: DATASET EXPLORER
+           ================================================================ -->
+      <section class="page-view" id="page-dataset">
+        <div class="page-header">
+          <div>
+            <h2>Dataset <span class="gradient-text">Explorer</span></h2>
+            <p>Inspect authentic CUFS facial sketch and paired ground-truth reference images across dataset splits.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="refreshDatasetBtn">Refresh Dataset</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="datasetStatsGrid">
+          <div class="stat-card"><span class="stat-label">Scanning dataset directories...</span></div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-col">
+            <label for="datasetSplitSelect">Dataset Split</label>
+            <select id="datasetSplitSelect" class="ui-input">
+              <option value="raw_cufs">CUFS Raw Paired Dataset</option>
+              <option value="cufs_train">Pix2Pix Training Split</option>
+              <option value="cufs_val">Pix2Pix Validation Split</option>
+              <option value="facegan_train">FaceGAN Training Split</option>
+              <option value="facegan_val">FaceGAN Validation Split</option>
+              <option value="facegan_test">FaceGAN Unseen Test Split</option>
+            </select>
+          </div>
+          <div class="filter-col grow">
+            <label for="datasetSearchInput">Search Identity / Filename</label>
+            <input type="search" id="datasetSearchInput" class="ui-input" placeholder="e.g. f-005-01, m-022-01, f1-004...">
+          </div>
+          <div class="filter-col btn-end">
+            <span class="mono-pill" id="datasetCountBadge">0 samples</span>
+          </div>
+        </div>
+
+        <div class="dataset-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Gallery &mdash; <span id="datasetActiveSplitLabel">CUFS Raw Paired Dataset</span></h3>
+            </div>
+            <div class="ui-card-body">
+              <div class="dataset-gallery-grid" id="datasetGalleryGrid">
+                <div class="empty-state"><p>Loading dataset samples...</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Paired Reference Inspector</h3>
+            </div>
+            <div class="ui-card-body" id="datasetInspectorBody">
+              <div class="empty-state"><p>Select any sample to inspect its sketch, reference photograph, and exact resolution.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PAGE 6: REPORT CENTER
+           ================================================================ -->
+      <section class="page-view" id="page-reports">
+        <div class="page-header">
+          <div>
+            <h2>Report <span class="gradient-text">Center</span></h2>
+            <p>Preview complete generation documentation inline and download academic A4 PDF reports.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="refreshReportsBtn">Refresh</button>
+          </div>
+        </div>
+
+        <div class="reports-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h3>Generated Reports</h3>
+              <span class="mono-pill" id="reportsCountBadge">0 records</span>
+            </div>
+            <div class="ui-card-body">
+              <input type="search" id="reportSearchInput" class="ui-input" placeholder="Filter by ID or model..." style="margin-bottom:0.75rem;">
+              <div class="reports-list" id="reportsList">
+                <div class="empty-state"><p>Loading report records...</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card report-preview-card">
+            <div class="ui-card-header">
+              <h3>Report Document Preview</h3>
+              <button type="button" class="btn btn-sm btn-primary" id="reportCenterDownloadBtn" disabled>Download PDF</button>
+            </div>
+            <div class="ui-card-body" id="reportPreviewContainer">
+              <div class="empty-state"><p>Select a generation record on the left to preview its academic PDF report.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PAGE 7: SHOWCASE / DEMO MODE
+           ================================================================ -->
+      <section class="page-view" id="page-demo">
+        <div class="demo-stage-shell" id="demoStageShell">
+          <div class="demo-topbar">
+            <div class="demo-brand-mini">
+              <span class="pulse-dot live"></span>
+              <strong>Sketch2Vision AI &bull; Interactive Walkthrough</strong>
+            </div>
+            <div class="demo-slide-counter">
+              Slide <span id="demoSlideNum">1</span> / <span id="demoSlideTotal">10</span>
+            </div>
+            <div class="demo-top-actions">
+              <button type="button" class="btn btn-sm btn-outline" id="demoFullscreenToggleBtn">Fullscreen Stage</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-goto="overview">Exit Showcase</button>
+            </div>
+          </div>
+
+          <div class="demo-progress-track">
+            <div class="demo-progress-fill" id="demoProgressFill" style="width: 10%;"></div>
+          </div>
+
+          <div class="demo-slide-viewport" id="demoSlideViewport"></div>
+
+          <div class="demo-controls-bar">
+            <button type="button" class="btn btn-secondary" id="demoPrevBtn">&larr; Previous</button>
+            <div class="demo-step-dots" id="demoStepDots"></div>
+            <button type="button" class="btn btn-primary" id="demoNextBtn">Next &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimal SaaS Footer -->
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <p>Sketch2Vision AI &bull; Portrait Synthesis Studio</p>
+          <div class="footer-meta">
+            <span id="footerActiveModel">Checking system status...</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Accessible Live Toast Notifications -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- NATIVE ACCESSIBLE DIALOGS -->
+  <dialog id="historyDetailsDialog" class="ui-dialog" closedby="any" aria-labelledby="modalTitle">
+    <div class="dialog-head">
+      <div>
+        <h1 id="modalTitle" class="dialog-title">Generation Details</h1>
+        <span class="mono-meta" id="modalGenId">ID: --</span>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="Close details dialog">&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="modal-images-row">
+        <div class="modal-img-col">
+          <span class="pane-tag">Input Sketch</span>
+          <img id="modalSketchImg" alt="Original Sketch">
+        </div>
+        <div class="modal-img-col">
+          <span class="pane-tag accent">Generated Portrait</span>
+          <img id="modalPhotoImg" alt="Generated Portrait">
+        </div>
+      </div>
+      <div class="modal-meta-grid" id="modalMetaGrid"></div>
+      <div class="quality-panel" id="modalQualityPanel" style="display: none;">
+        <div class="qa-head">
+          <h4>Image Quality Measurements</h4>
+          <span class="qa-pill">Pixel Statistics (Not AI Accuracy)</span>
+        </div>
+        <div class="qa-grid" id="modalQaGrid"></div>
+      </div>
+      <div class="limitation-callout" id="modalLimitations"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="modalRegenerateBtn" class="btn btn-sm btn-secondary">Regenerate Portrait</button>
+      <a id="modalDownloadPhotoBtn" href="#" class="btn btn-sm btn-primary">Download PNG</a>
+      <a id="modalDownloadSketchBtn" href="#" class="btn btn-sm btn-outline">Download Sketch</a>
+      <a id="modalDownloadReportBtn" href="#" class="btn btn-sm btn-secondary">PDF Report</a>
+    </div>
+  </dialog>
+
+  <dialog id="fullscreenPreviewDialog" class="ui-dialog ui-dialog-wide" closedby="any" aria-labelledby="fullscreenModalTitle">
+    <div class="dialog-head">
+      <div>
+        <h1 id="fullscreenModalTitle" class="dialog-title">Full-Screen Comparison Preview</h1>
+        <span class="mono-meta" id="fullscreenModalSub">Lossless PNG</span>
+      </div>
+      <div class="dialog-head-tools">
+        <div class="zoom-bar">
+          <button type="button" class="chip-btn" id="fsZoomOutBtn" aria-label="Zoom Out">&minus;</button>
+          <span class="mono-pill" id="fsZoomLabel">100%</span>
+          <button type="button" class="chip-btn" id="fsZoomInBtn" aria-label="Zoom In">+</button>
+          <button type="button" class="chip-btn" id="fsZoomResetBtn">1:1</button>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="Close fullscreen preview">&times;</button>
+        </form>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="fullscreen-compare-grid">
+        <div class="fullscreen-pane">
+          <span class="pane-tag">Input Facial Sketch</span>
+          <div class="fullscreen-frame">
+            <img id="fsSketchImg" alt="Full Screen Input Sketch">
+          </div>
+        </div>
+        <div class="fullscreen-pane highlighted">
+          <span class="pane-tag accent">Generated Realistic Portrait</span>
+          <div class="fullscreen-frame">
+            <img id="fsPhotoImg" alt="Full Screen Generated Portrait">
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirmDeleteDialog" class="ui-dialog ui-dialog-compact" closedby="any" aria-labelledby="confirmDeleteTitle">
+    <div class="dialog-head">
+      <h1 id="confirmDeleteTitle" class="dialog-title">Delete Generation Record?</h1>
+      <form method="dialog">
+        <button type="submit" value="cancel" class="dialog-close-btn" aria-label="Cancel">&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p class="confirm-copy" id="confirmDeleteMessage">This permanently removes the record and its PNG files from disk.</p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog" class="confirm-actions-form">
+        <button type="submit" value="confirm" class="btn btn-sm btn-danger" id="confirmDeleteProceedBtn">Delete Record</button>
+        <button type="submit" value="cancel" class="btn btn-sm btn-outline" autofocus>Cancel</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/
+.vercel/
+*.log
+*.tmp
+
+# Heavy model checkpoints (>100 MB GitHub blob limit) & training dumps kept locally
+models/checkpoints_facegan/tf_ckpts/
+models/checkpoints_facegan/*.keras
+models/checkpoints/pix2pix_generator_best.keras
+pix2pix-face-sketch-to-photo/models/pix2pix_generator_best.keras
+pix2pix-face-sketch-to-photo/notebook/CUFS_Pix2Pix.ipynb
+pix2pix-face-sketch-to-photo/.git/
+generated_test/

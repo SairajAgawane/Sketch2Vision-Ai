@@ -1,0 +1,147 @@
+[
+  {
+    "test_id": "1_google_female_pencil",
+    "test_name": "External Google Female Pencil Sketch",
+    "sketch_file": "generated_images/2b014e74_sketch.png",
+    "comparison_image": "evaluation_outputs\\comparison_1_google_female_pencil.png",
+    "laplacian_sharpness": {
+      "raw_v1": 181.0,
+      "sharp_v2": 387.7,
+      "restored": 93.5
+    },
+    "landmark_nme": {
+      "raw_v1": 0.2938,
+      "sharp_v2": 0.3705,
+      "restored": 0.3425
+    },
+    "latency_ms": {
+      "raw_v1": 328.1,
+      "sharp_v2": 1705.6,
+      "restored": 1838.4
+    },
+    "psnr_db": {
+      "raw_v1": null,
+      "sharp_v2": null
+    },
+    "ssim": {
+      "raw_v1": null,
+      "sharp_v2": null
+    }
+  },
+  {
+    "test_id": "2_google_male_pencil",
+    "test_name": "External Male Pencil Sketch",
+    "sketch_file": "pix2pix-face-sketch-to-photo/sketches/m-078-01-sz1.jpg",
+    "comparison_image": "evaluation_outputs\\comparison_2_google_male_pencil.png",
+    "laplacian_sharpness": {
+      "raw_v1": 150.0,
+      "sharp_v2": 241.7,
+      "restored": 71.0
+    },
+    "landmark_nme": {
+      "raw_v1": 0.0077,
+      "sharp_v2": 0.0533,
+      "restored": 0.0403
+    },
+    "latency_ms": {
+      "raw_v1": 199.7,
+      "sharp_v2": 252.0,
+      "restored": 324.1
+    },
+    "psnr_db": {
+      "raw_v1": 13.69,
+      "sharp_v2": 11.05
+    },
+    "ssim": {
+      "raw_v1": 0.577,
+      "sharp_v2": 0.3639
+    }
+  },
+  {
+    "test_id": "3_canvas_handdrawn",
+    "test_name": "Hand-Drawn Canvas Sketch",
+    "sketch_file": "generated_images/canvas_test_sketch.png",
+    "comparison_image": "evaluation_outputs\\comparison_3_canvas_handdrawn.png",
+    "laplacian_sharpness": {
+      "raw_v1": 87.8,
+      "sharp_v2": 273.9,
+      "restored": 78.3
+    },
+    "landmark_nme": {
+      "raw_v1": 2.3033,
+      "sharp_v2": 1.9958,
+      "restored": 2.838
+    },
+    "latency_ms": {
+      "raw_v1": 173.7,
+      "sharp_v2": 325.2,
+      "restored": 390.0
+    },
+    "psnr_db": {
+      "raw_v1": null,
+      "sharp_v2": null
+    },
+    "ssim": {
+      "raw_v1": null,
+      "sharp_v2": null
+    }
+  },
+  {
+    "test_id": "4_low_contrast_scanned",
+    "test_name": "Low-Contrast Scanned Sketch",
+    "sketch_file": "pix2pix-face-sketch-to-photo/cufs_pix2pix/val/sketches/f-043-01-sz1.jpg",
+    "comparison_image": "evaluation_outputs\\comparison_4_low_contrast_scanned.png",
+    "laplacian_sharpness": {
+      "raw_v1": 126.8,
+      "sharp_v2": 205.4,
+      "restored": 56.1
+    },
+    "landmark_nme": {
+      "raw_v1": 0.0556,
+      "sharp_v2": 0.2045,
+      "restored": 0.2145
+    },
+    "latency_ms": {
+      "raw_v1": 159.3,
+      "sharp_v2": 286.1,
+      "restored": 333.7
+    },
+    "psnr_db": {
+      "raw_v1": 18.24,
+      "sharp_v2": 13.38
+    },
+    "ssim": {
+      "raw_v1": 0.6757,
+      "sharp_v2": 0.514
+    }
+  },
+  {
+    "test_id": "5_outlier_m078_01",
+    "test_name": "Previously Failing Outlier m-078-01",
+    "sketch_file": "dataset_facegan/test/sketches/m-078-01_sketch.jpg",
+    "comparison_image": "evaluation_outputs\\comparison_5_outlier_m078_01.png",
+    "laplacian_sharpness": {
+      "raw_v1": 150.0,
+      "sharp_v2": 241.7,
+      "restored": 71.0
+    },
+    "landmark_nme": {
+      "raw_v1": 0.0077,
+      "sharp_v2": 0.0533,
+      "restored": 0.0403
+    },
+    "latency_ms": {
+      "raw_v1": 206.0,
+      "sharp_v2": 355.7,
+      "restored": 459.9
+    },
+    "psnr_db": {
+      "raw_v1": 13.69,
+      "sharp_v2": 11.05
+    },
+    "ssim": {
+      "raw_v1": 0.577,
+      "sharp_v2": 0.3639
+    }
+  }
+]

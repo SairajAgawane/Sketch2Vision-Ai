@@ -1,0 +1,12 @@
+venv/
+.git/
+__pycache__/
+*.pyc
+models/checkpoints_facegan/tf_ckpts/
+models/checkpoints_facegan/*.keras
+models/checkpoints/pix2pix_generator_best.keras
+pix2pix-face-sketch-to-photo/models/pix2pix_generator_best.keras
+pix2pix-face-sketch-to-photo/notebook/
+generated_test/
+*.pdf
+*.pptx

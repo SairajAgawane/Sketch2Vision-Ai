@@ -1,0 +1,56 @@
+[
+  {
+    "epoch": 1,
+    "g_loss": 13.1984,
+    "d_loss": 1.4614,
+    "l1_loss": 0.2036,
+    "edge_loss": 0.2574,
+    "laplacian_loss": 0.0812,
+    "time_sec": 94.5
+  },
+  {
+    "epoch": 2,
+    "g_loss": 12.4722,
+    "d_loss": 1.4758,
+    "l1_loss": 0.1894,
+    "edge_loss": 0.2461,
+    "laplacian_loss": 0.0721,
+    "time_sec": 36.5
+  },
+  {
+    "epoch": 3,
+    "g_loss": 12.7094,
+    "d_loss": 1.2999,
+    "l1_loss": 0.1935,
+    "edge_loss": 0.2486,
+    "laplacian_loss": 0.0704,
+    "time_sec": 29.6
+  },
+  {
+    "epoch": 4,
+    "g_loss": 12.6272,
+    "d_loss": 1.2342,
+    "l1_loss": 0.1892,
+    "edge_loss": 0.2455,
+    "laplacian_loss": 0.0692,
+    "time_sec": 28.1
+  },
+  {
+    "epoch": 5,
+    "g_loss": 12.8659,
+    "d_loss": 1.2036,
+    "l1_loss": 0.194,
+    "edge_loss": 0.247,
+    "laplacian_loss": 0.0691,
+    "time_sec": 27.5
+  },
+  {
+    "epoch": 6,
+    "g_loss": 12.8989,
+    "d_loss": 1.1778,
+    "l1_loss": 0.1948,
+    "edge_loss": 0.2472,
+    "laplacian_loss": 0.0683,
+    "time_sec": 27.5
+  }
+]
